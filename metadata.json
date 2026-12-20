@@ -1,0 +1,6 @@
+{
+  "name": "دەمێن بانگی ل کوردستانێ",
+  "description": "دەمێن بانگی، قیبلە، و خشتەیا هەیڤانە بو باژێرێن کوردستانێ — Kurdistan Prayer Times & Qibla Companion",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
