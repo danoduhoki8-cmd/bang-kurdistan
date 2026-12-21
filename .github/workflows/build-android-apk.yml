@@ -60,6 +60,20 @@ jobs:
           mkdir -p android/app/src/main/res/raw
           cp public/sounds/azan_main.mp3 android/app/src/main/res/raw/azan_main.mp3
 
+      - name: Apply custom app launcher icons & splash screen
+        run: |
+          RES="android/app/src/main/res"
+          rm -f "$RES"/drawable/ic_launcher_background.xml "$RES"/drawable-v24/ic_launcher_foreground.xml
+          rm -f "$RES"/mipmap-*/ic_launcher*.png "$RES"/mipmap-anydpi-v26/ic_launcher*.xml
+          cp -r android-res/mipmap-* "$RES"/
+          mkdir -p "$RES/values"
+          cp android-res/values/ic_launcher_background.xml "$RES/values/ic_launcher_background.xml"
+          for SPLASH in "$RES"/drawable*/splash.png; do
+            [ -f "$SPLASH" ] && cp android-res/splash.png "$SPLASH" || true
+          done
+          mkdir -p "$RES/drawable"
+          cp android-res/splash.png "$RES/drawable/splash.png"
+
       - name: Patch AndroidManifest permissions
         run: node scripts/patch-android-manifest.mjs
 

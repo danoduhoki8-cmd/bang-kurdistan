@@ -5,7 +5,6 @@ import {
   Check,
   Globe,
   MapPin,
-  MoonStar,
   Search,
 } from 'lucide-react';
 import { KURDISTAN_CITIES } from '../data/kurdistanCities';
@@ -85,9 +84,12 @@ export function OnboardingFlow({
         <div className="border-b border-slate-100 px-6 py-5 sm:px-7 dark:border-slate-800">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#13293D] text-white dark:bg-emerald-600">
-                <MoonStar className="h-5 w-5" />
-              </div>
+              <img
+                src="/pwa-192x192.png"
+                alt={t.brandTitle}
+                referrerPolicy="no-referrer"
+                className="h-9 w-9 rounded-xl object-cover shadow-sm"
+              />
               <span className="text-base font-bold tracking-tight text-[#13293D] dark:text-slate-100">
                 {t.brandTitle}
               </span>
