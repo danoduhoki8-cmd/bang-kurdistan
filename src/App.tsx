@@ -18,7 +18,9 @@ import {
   type AdhanToneId,
 } from './utils/adhanAudio';
 import {
+  checkNotificationPermission,
   isNativeApp,
+  requestNotificationPermission,
   syncNativePrayerNotifications,
 } from './utils/nativeNotifications';
 import { TopBar, type ActiveTab } from './components/TopBar';
@@ -26,6 +28,8 @@ import { BottomNav } from './components/BottomNav';
 import { HeroCountdown } from './components/HeroCountdown';
 import { PrayerTimesGrid } from './components/PrayerTimesGrid';
 import { QiblaCompass } from './components/QiblaCompass';
+import { QuranView } from './components/QuranView';
+import { AdhkarView } from './components/AdhkarView';
 import { CitiesComparison } from './components/CitiesComparison';
 import { MonthlySchedule } from './components/MonthlySchedule';
 import { SettingsView } from './components/SettingsView';
@@ -233,11 +237,19 @@ export default function App() {
   ]);
 
   // Keep native Android exact offline prayer alarms in sync whenever settings change or app resumes
+  const hasAutoRequestedNotifRef = useRef(false);
   useEffect(() => {
     if (!isNativeApp()) return;
 
-    const runSync = () => {
-      void syncNativePrayerNotifications({
+    const runSync = async () => {
+      if (!hasAutoRequestedNotifRef.current) {
+        hasAutoRequestedNotifRef.current = true;
+        const perm = await checkNotificationPermission();
+        if (perm === 'default') {
+          await requestNotificationPermission();
+        }
+      }
+      await syncNativePrayerNotifications({
         city,
         calcOptions,
         alertsEnabled: prefs.alertsEnabled,
@@ -247,7 +259,7 @@ export default function App() {
       });
     };
 
-    runSync();
+    void runSync();
 
     let removeListener: (() => void) | undefined;
     void CapacitorApp.addListener('appStateChange', ({ isActive }) => {
@@ -346,6 +358,16 @@ export default function App() {
             <QiblaCompass t={t} dialect={prefs.dialect} city={city} qibla={qibla} />
           )}
 
+          {activeTab === 'quran' && <QuranView t={t} />}
+
+          {activeTab === 'adhkar' && (
+            <AdhkarView
+              t={t}
+              dialect={prefs.dialect}
+              todayDateKey={todayTimes.dateKey}
+            />
+          )}
+
           {activeTab === 'cities' && (
             <CitiesComparison
               t={t}
@@ -375,8 +397,6 @@ export default function App() {
               onChangeIsDark={(isDark) => setPrefs((p) => ({ ...p, isDark }))}
               adhanToneId={prefs.adhanToneId}
               onChangeAdhanTone={(adhanToneId) => setPrefs((p) => ({ ...p, adhanToneId }))}
-              cityId={prefs.cityId}
-              alertsEnabled={prefs.alertsEnabled}
             />
           )}
         </main>

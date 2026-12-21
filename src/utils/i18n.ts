@@ -11,6 +11,8 @@ export interface Translations {
   navToday: string;
   navMonthly: string;
   navQibla: string;
+  navQuran: string;
+  navAdhkar: string;
   navCities: string;
   navSettings: string;
   prayerTimesInPrefix: string;
@@ -122,6 +124,43 @@ export interface Translations {
   nativeNotifsDenied: string;
   nativeTestNotifBtn: string;
   nativeTestNotifScheduled: string;
+  quranTitle: string;
+  quranSurahsLabel: string;
+  quranAyahsLabel: string;
+  quranAyahWord: string;
+  quranSearchPlaceholder: string;
+  quranFilterAll: string;
+  quranFilterFavorites: string;
+  quranMeccan: string;
+  quranMedinan: string;
+  quranContinueReading: string;
+  quranBackToList: string;
+  quranLoading: string;
+  quranOfflineError: string;
+  quranRetry: string;
+  quranNoResults: string;
+  quranNoFavorites: string;
+  quranFavorite: string;
+  quranUnfavorite: string;
+  quranBookmark: string;
+  quranBookmarked: string;
+  quranFontSmaller: string;
+  quranFontLarger: string;
+  quranViewMushaf: string;
+  quranViewList: string;
+  quranPrevSurah: string;
+  quranNextSurah: string;
+  quranAudioPlay: string;
+  quranAudioPause: string;
+  quranAudioError: string;
+  quranSavedOffline: string;
+  adhkarTitle: string;
+  adhkarMeaningLabel: string;
+  adhkarCompletedLabel: string;
+  adhkarResetCategory: string;
+  adhkarResetBtn: string;
+  adhkarTapLabel: string;
+  adhkarTotalLabel: string;
   adhanTones: Record<AdhanToneId, { name: string; note: string }>;
   prayers: Record<PrayerKey, string>;
   methods: Record<CalculationMethodId, { name: string; note: string }>;
@@ -139,6 +178,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navToday: 'دەستپێک',
     navMonthly: 'هەیڤانە',
     navQibla: 'قیبلە',
+    navQuran: 'قورئان',
+    navAdhkar: 'زکر',
     navCities: 'باژێر',
     navSettings: 'ڕێکخستن',
     prayerTimesInPrefix: 'دەمێن بانگا ل',
@@ -210,8 +251,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     onboardingBack: 'زڤڕین',
     onboardingFinish: 'دەستپێکرن',
     cityLabel: 'باژێر',
-    adhanToneLabel: 'ئاواز و دەنگێن بانگی (هادئ و شەرعی)',
-    adhanToneHint: 'ل دەستپێکێ ئێک یا هەلبژارتی یە؛ تو دشێی گوهداریێ ل هەمیان بکەی و ل گۆر دلێ خو بگوهۆڕی.',
+    adhanToneLabel: 'دەنگێ بانگی',
+    adhanToneHint: 'چار چرکەیێن دەستپێکێ یێن بانگێ ڕاستەقینە ل دەمێ هەر بانگەکی دا دهێنە لێدان.',
     defaultBadge: 'بنەڕەتی',
     previewPlayLabel: 'لێدان',
     previewStopLabel: 'ڕاگرتن',
@@ -257,38 +298,47 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     nativeNotifsDenied: 'ئاگەهداری گرتی یە — د ڕێکخستنێن مۆبایلێ دا ڤەکە',
     nativeTestNotifBtn: 'تاقیکرنا دەنگی پشتی ٥ چرکان (ئەپێ بگرە)',
     nativeTestNotifScheduled: 'پشتی ٥ چرکان دێ دەنگ هێت — نوکە ئەپێ بگرە!',
+    quranTitle: 'قورئانا پیروز',
+    quranSurahsLabel: 'سورەت',
+    quranAyahsLabel: 'ئایەت',
+    quranAyahWord: 'ئایەت',
+    quranSearchPlaceholder: 'ل ناڤێ سورەتێ یان ژمارێ بگەڕە...',
+    quranFilterAll: 'هەمی',
+    quranFilterFavorites: 'دڵخواز',
+    quranMeccan: 'مەککی',
+    quranMedinan: 'مەدەنی',
+    quranContinueReading: 'بەردەوامبە ل خاندنێ',
+    quranBackToList: 'سورەت',
+    quranLoading: 'بارکرنا سورەتێ...',
+    quranOfflineError: 'بۆ بارکرنا ڤێ سورەتێ بۆ جارا ئێکێ پێدڤی ب ئینتەرنێتێ یە (پاشی بێ ئینتەرنێت دێ کار کەت).',
+    quranRetry: 'دووبارە تاقی بکە',
+    quranNoResults: 'چ سورەت نەهاتنە دیتن',
+    quranNoFavorites: 'هێشتا تە چ سورەت نەکرییە دڵخواز',
+    quranFavorite: 'زێدەکرن بۆ دڵخوازان',
+    quranUnfavorite: 'ژێبرن ژ دڵخوازان',
+    quranBookmark: 'نیشانکرن',
+    quranBookmarked: 'نیشانکری',
+    quranFontSmaller: 'بچویککرنا خەتێ',
+    quranFontLarger: 'مەزنکرنا خەتێ',
+    quranViewMushaf: 'موشحەف',
+    quranViewList: 'ئایەت ب ئایەت',
+    quranPrevSurah: 'سورەتا بەرێ',
+    quranNextSurah: 'سورەتا پاشتر',
+    quranAudioPlay: 'خواندن (العفاسی)',
+    quranAudioPause: 'ڕاگرتن',
+    quranAudioError: 'دەنگ نەهات',
+    quranSavedOffline: 'خەزنکری بێ ئینتەرنێت',
+    adhkarTitle: 'زکر و ویرد',
+    adhkarMeaningLabel: 'رامان',
+    adhkarCompletedLabel: 'تەمامکری',
+    adhkarResetCategory: 'سفرکرنا ڤێ بەشێ',
+    adhkarResetBtn: 'سفرکرن',
+    adhkarTapLabel: 'کلیک بکە',
+    adhkarTotalLabel: 'کۆم',
     adhanTones: {
-      hijaz_serenity: {
-        name: 'ئارامیا حیجازێ',
-        note: 'ئاوازا هادئ یا مەقامێ حیجازێ (دەنگێ سەرەکی)',
-      },
-      kurd_dawn: {
-        name: 'سپێدەیا کوردستانێ',
-        note: 'مەقامێ کوردێ نەرم بۆ هشیاربوونەکا ب سەکینەت',
-      },
-      madinah_peace: {
-        name: 'سەکینەتا مەدینێ',
-        note: 'نۆتێن ڕاست یێن هێدی و دڵئارامکەر',
-      },
-      saba_whisper: {
-        name: 'خشەیا سەبا',
-        note: 'ئاوازا ڕۆحی یا سەبا ب دەنگەکێ نزم و نەرم',
-      },
-      bayati_breeze: {
-        name: 'شنەیا بەیاتێ',
-        note: 'مەقامێ بەیاتێ کلاسیک یێ مزگەفتێن کوردستانێ',
-      },
-      nahawand_night: {
-        name: 'ئاوازا نەهاوەند',
-        note: 'ئاوازەکا هێمن و ئارام بۆ مەغرەب و عەیشا',
-      },
-      tasbih_chime: {
-        name: 'زەنگا تەسبیحاتان',
-        note: 'چەند تۆنێن کورت و سادە بۆ بیرئینانا دەمێ نڤێژێ',
-      },
-      fajr_dew: {
-        name: 'خەوناما بەرەبەیانێ',
-        note: 'دەنگەکێ نەرم و هێدی هێدی بلند دبت بۆ سپێدێ',
+      azan_main: {
+        name: 'دەنگێ بانگی (اللَّهُ أَكْبَرُ)',
+        note: '٤ چرکەیێن دەستپێکێ یێن بانگێ هەلبژارتی',
       },
     },
     prayers: {
@@ -373,6 +423,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navToday: 'دەستپێک',
     navMonthly: 'مانگانە',
     navQibla: 'قیبلە',
+    navQuran: 'قورئان',
+    navAdhkar: 'زیکر',
     navCities: 'شارەکان',
     navSettings: 'ڕێکخستن',
     prayerTimesInPrefix: 'کاتەکانی بانگ لە',
@@ -444,8 +496,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     onboardingBack: 'گەڕانەوە',
     onboardingFinish: 'دەستپێکردن',
     cityLabel: 'شار',
-    adhanToneLabel: 'ئاواز و دەنگە ئاینییەکان (هێمن و شەرعی)',
-    adhanToneHint: 'لە سەرەتادا یەک دانە هەڵبژێردراوە؛ دەتوانیت گوێ لە هەمووان بگریت و بە دڵی خۆت بیگۆڕیت.',
+    adhanToneLabel: 'دەنگی بانگ',
+    adhanToneHint: 'چوار چرکەی سەرەتای بانگی ڕاستەقینە لە کاتی هەر بانگێکدا لێدەدرێت.',
     defaultBadge: 'بنەڕەتی',
     previewPlayLabel: 'لێدان',
     previewStopLabel: 'وەستاندن',
@@ -491,38 +543,47 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     nativeNotifsDenied: 'ئاگادارکردنەوە ڕێگەی پێ نەدراوە — لە ڕێکخستنەکانی مۆبایل چالاکی بکە',
     nativeTestNotifBtn: 'تاقیکردنەوەی دەنگ دوای ٥ چرکە (ئەپ دابخە)',
     nativeTestNotifScheduled: 'دوای ٥ چرکە دەنگ دێت — ئێستا ئەپەکە دابخە!',
+    quranTitle: 'قورئانی پیرۆز',
+    quranSurahsLabel: 'سورەت',
+    quranAyahsLabel: 'ئایەت',
+    quranAyahWord: 'ئایەت',
+    quranSearchPlaceholder: 'گەڕان بە ناوی سورەت یان ژمارە...',
+    quranFilterAll: 'هەموو',
+    quranFilterFavorites: 'دڵخواز',
+    quranMeccan: 'مەککی',
+    quranMedinan: 'مەدەنی',
+    quranContinueReading: 'بەردەوامبە لە خوێندنەوە',
+    quranBackToList: 'سورەتەکان',
+    quranLoading: 'بارکردنی سورەت...',
+    quranOfflineError: 'بۆ کردنەوەی ئەم سورەتە بۆ یەکەمجار ئینتەرنێت پێویستە (دواتر بێ ئینتەرنێت کار دەکات).',
+    quranRetry: 'دووبارە هەوڵبدە',
+    quranNoResults: 'هیچ سورەتێک نەدۆزرایەوە',
+    quranNoFavorites: 'هێشتا هیچ سورەتێکت نەکردۆتە دڵخواز',
+    quranFavorite: 'زیادکردن بۆ دڵخواز',
+    quranUnfavorite: 'لابردن لە دڵخواز',
+    quranBookmark: 'نیشانەکردن',
+    quranBookmarked: 'نیشانەکراوە',
+    quranFontSmaller: 'بچووککردنەوەی فۆنت',
+    quranFontLarger: 'گەورەکردنی فۆنت',
+    quranViewMushaf: 'موسحەف',
+    quranViewList: 'ئایەت بە ئایەت',
+    quranPrevSurah: 'سورەتی پێشوو',
+    quranNextSurah: 'سورەتی داهاتوو',
+    quranAudioPlay: 'خوێندنەوە (العفاسی)',
+    quranAudioPause: 'وەستان',
+    quranAudioError: 'دەنگ بەردەست نییە',
+    quranSavedOffline: 'خەزنکراوە بۆ بێ ئینتەرنێت',
+    adhkarTitle: 'زیکر و ویردەکان',
+    adhkarMeaningLabel: 'واتا',
+    adhkarCompletedLabel: 'تەواوکراو',
+    adhkarResetCategory: 'سفرکردنەوەی ئەم بەشە',
+    adhkarResetBtn: 'سفرکردنەوە',
+    adhkarTapLabel: 'کلیک بکە',
+    adhkarTotalLabel: 'کۆی گشتی',
     adhanTones: {
-      hijaz_serenity: {
-        name: 'ئارامیی حیجاز',
-        note: 'ئاوازی هێمنی مەقامی حیجاز (دەنگی سەرەکی)',
-      },
-      kurd_dawn: {
-        name: 'بەیانیی کوردستان',
-        note: 'مەقامی کوردی نەرم بۆ بەخەبەرهاتنێکی ئارام',
-      },
-      madinah_peace: {
-        name: 'ئارامیی مەدینە',
-        note: 'نۆتەی ڕاستی هێواش و دڵئارامکەرەوە',
-      },
-      saba_whisper: {
-        name: 'نەرمیی سەبا',
-        note: 'ئاوازی ڕۆحیی سەبا بە دەنگێکی نزم و ئارام',
-      },
-      bayati_breeze: {
-        name: 'شنەی بەیات',
-        note: 'مەقامی بەیاتی کلاسیکی مزگەوتەکانی کوردستان',
-      },
-      nahawand_night: {
-        name: 'ئاوازی نەهاوەند',
-        note: 'ئاوازێکی هێمن بۆ کاتەکانی ئێوارە و شەو',
-      },
-      tasbih_chime: {
-        name: 'زەنگی تەسبیحات',
-        note: 'چەند تۆنێکی کورت و سادە بۆ بیرهێنانەوەی نوێژ',
-      },
-      fajr_dew: {
-        name: 'شەونمی بەرەبەیان',
-        note: 'دەنگێکی نەرم و هێواش تایبەت بە کاتی بەیانی',
+      azan_main: {
+        name: 'دەنگی بانگ (اللَّهُ أَكْبَرُ)',
+        note: '٤ چرکەی سەرەتای بانگی هەڵبژێردراو',
       },
     },
     prayers: {
@@ -607,6 +668,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navToday: 'Home',
     navMonthly: 'Monthly',
     navQibla: 'Qibla',
+    navQuran: 'Quran',
+    navAdhkar: 'Dhikr',
     navCities: 'Cities',
     navSettings: 'Settings',
     prayerTimesInPrefix: 'Prayer times in',
@@ -678,8 +741,8 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     onboardingBack: 'Back',
     onboardingFinish: 'Get Started',
     cityLabel: 'City',
-    adhanToneLabel: 'Calm Religious Prayer Tones',
-    adhanToneHint: 'One serene tone is selected by default; preview and switch between all calm maqam tones anytime.',
+    adhanToneLabel: 'Adhan Alert Sound',
+    adhanToneHint: 'Plays the first 4 seconds of your chosen real Adhan recording at prayer time.',
     defaultBadge: 'Default',
     previewPlayLabel: 'Play',
     previewStopLabel: 'Stop',
@@ -725,38 +788,47 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     nativeNotifsDenied: 'Notifications Blocked — Enable in Phone Settings',
     nativeTestNotifBtn: 'Test Sound in 5s (Close App)',
     nativeTestNotifScheduled: 'Test alert scheduled in 5 seconds — minimize the app now!',
+    quranTitle: 'Holy Quran',
+    quranSurahsLabel: 'Surahs',
+    quranAyahsLabel: 'Ayahs',
+    quranAyahWord: 'Ayah',
+    quranSearchPlaceholder: 'Search by surah name or number...',
+    quranFilterAll: 'All',
+    quranFilterFavorites: 'Favorites',
+    quranMeccan: 'Meccan',
+    quranMedinan: 'Medinan',
+    quranContinueReading: 'Continue Reading',
+    quranBackToList: 'Surahs',
+    quranLoading: 'Loading surah...',
+    quranOfflineError: 'Connect to the internet once to save this surah for offline reading.',
+    quranRetry: 'Try Again',
+    quranNoResults: 'No surahs matched your search',
+    quranNoFavorites: 'No favorite surahs yet',
+    quranFavorite: 'Add to favorites',
+    quranUnfavorite: 'Remove from favorites',
+    quranBookmark: 'Bookmark',
+    quranBookmarked: 'Bookmarked',
+    quranFontSmaller: 'Decrease font size',
+    quranFontLarger: 'Increase font size',
+    quranViewMushaf: 'Mushaf',
+    quranViewList: 'Verse View',
+    quranPrevSurah: 'Previous Surah',
+    quranNextSurah: 'Next Surah',
+    quranAudioPlay: 'Play (Alafasy)',
+    quranAudioPause: 'Pause',
+    quranAudioError: 'Audio unavailable',
+    quranSavedOffline: 'Available offline',
+    adhkarTitle: 'Adhkar & Dhikr',
+    adhkarMeaningLabel: 'Meaning',
+    adhkarCompletedLabel: 'Completed',
+    adhkarResetCategory: 'Reset category',
+    adhkarResetBtn: 'Reset',
+    adhkarTapLabel: 'Tap',
+    adhkarTotalLabel: 'Total',
     adhanTones: {
-      hijaz_serenity: {
-        name: 'Hijaz Serenity',
-        note: 'Calm classic Hijaz maqam cadence (Default tone)',
-      },
-      kurd_dawn: {
-        name: 'Kurdistan Dawn',
-        note: 'Gentle Maqam Kurd melody for peaceful awakening',
-      },
-      madinah_peace: {
-        name: 'Madinah Tranquility',
-        note: 'Slow floating Rast harmonic intervals',
-      },
-      saba_whisper: {
-        name: 'Saba Contemplation',
-        note: 'Soft spiritual Saba tone with low warmth',
-      },
-      bayati_breeze: {
-        name: 'Bayati Breeze',
-        note: 'Traditional mosque Bayati phrase',
-      },
-      nahawand_night: {
-        name: 'Nahawand Evening',
-        note: 'Smooth reflective cadence for sunset & night',
-      },
-      tasbih_chime: {
-        name: 'Gentle Tasbih Chime',
-        note: 'Minimal crystal reminder notes',
-      },
-      fajr_dew: {
-        name: 'Fajr Dewdrop',
-        note: 'Gradual, non-startling dawn reminder',
+      azan_main: {
+        name: 'Adhan (Allahu Akbar)',
+        note: 'First 4 seconds of the selected Adhan recording',
       },
     },
     prayers: {

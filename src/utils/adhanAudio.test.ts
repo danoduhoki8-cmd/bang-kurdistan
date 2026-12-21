@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   ADHAN_TONES,
   DEFAULT_ADHAN_TONE_ID,
@@ -7,28 +9,24 @@ import {
 } from './adhanAudio';
 import { TRANSLATIONS } from './i18n';
 
-test('ADHAN_TONES provides a rich catalog of calm religious tones with a valid default', () => {
-  assert.ok(ADHAN_TONES.length >= 8, 'Expected at least 8 calm religious tones');
+test('ADHAN_TONES uses the real 4-second azan_main.mp3 recording with translations in all locales', () => {
+  assert.equal(ADHAN_TONES.length, 1);
+  assert.equal(DEFAULT_ADHAN_TONE_ID, 'azan_main');
   assert.ok(isValidAdhanToneId(DEFAULT_ADHAN_TONE_ID));
-  assert.equal(isValidAdhanToneId('nonexistent_tone'), false);
+  assert.equal(isValidAdhanToneId('hijaz_serenity'), false);
 
-  const seenIds = new Set<string>();
-  for (const tone of ADHAN_TONES) {
-    assert.ok(!seenIds.has(tone.id), `Duplicate tone id: ${tone.id}`);
-    seenIds.add(tone.id);
-    assert.ok(tone.masterVolume > 0 && tone.masterVolume <= 0.2, `${tone.id} should be calm volume`);
-    assert.ok(tone.attackSec >= 0.05, `${tone.id} should have smooth attack`);
-    assert.ok(tone.notes.length >= 4, `${tone.id} should have melodic notes`);
-    for (const note of tone.notes) {
-      assert.ok(note.freq > 150 && note.freq < 1200);
-      assert.ok(note.dur > 0.2);
-    }
+  const tone = ADHAN_TONES[0];
+  assert.equal(tone.audioUrl, '/sounds/azan_main.mp3');
+  assert.equal(tone.soundFile, 'azan_main.mp3');
+  assert.ok(tone.durationMs >= 3900 && tone.durationMs <= 4200);
 
-    // Verify all 3 languages translate every tone cleanly
-    for (const dialect of ['badini', 'sorani', 'en'] as const) {
-      const tr = TRANSLATIONS[dialect].adhanTones[tone.id];
-      assert.ok(tr && tr.name.trim().length > 0, `Missing ${dialect} name for ${tone.id}`);
-      assert.ok(tr && tr.note.trim().length > 0, `Missing ${dialect} note for ${tone.id}`);
-    }
+  const mp3Path = path.resolve(process.cwd(), 'public/sounds/azan_main.mp3');
+  assert.ok(fs.existsSync(mp3Path), 'Expected public/sounds/azan_main.mp3 to exist');
+  assert.ok(fs.statSync(mp3Path).size > 10_000, 'Expected non-empty MP3 asset');
+
+  for (const dialect of ['badini', 'sorani', 'en'] as const) {
+    const tr = TRANSLATIONS[dialect].adhanTones[tone.id];
+    assert.ok(tr && tr.name.trim().length > 0, `Missing ${dialect} name for ${tone.id}`);
+    assert.ok(tr && tr.note.trim().length > 0, `Missing ${dialect} note for ${tone.id}`);
   }
 });

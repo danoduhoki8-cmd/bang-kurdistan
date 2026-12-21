@@ -55,8 +55,10 @@ jobs:
             yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
           fi
 
-      - name: Generate calm Adhan WAV notification sounds
-        run: npx tsx scripts/generate-adhan-wavs.ts android/app/src/main/res/raw
+      - name: Bundle real 4-second Adhan MP3 sound
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          cp public/sounds/azan_main.mp3 android/app/src/main/res/raw/azan_main.mp3
 
       - name: Patch AndroidManifest permissions
         run: node scripts/patch-android-manifest.mjs

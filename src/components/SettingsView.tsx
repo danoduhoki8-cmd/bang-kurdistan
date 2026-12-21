@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BellRing, Check, Music2, Play, Square } from 'lucide-react';
+import { Check, Music2, Play, Square } from 'lucide-react';
 import type { AsrMadhab, CalculationMethodId } from '../utils/prayerTimes';
 import {
   ALL_MADHABS,
@@ -15,16 +15,9 @@ import {
   type AdhanToneId,
 } from '../utils/adhanAudio';
 import {
-  checkNotificationPermission,
   isNativeApp,
-  requestNotificationPermission,
   scheduleNativeTestNotification,
-  syncNativePrayerNotifications,
-  type NotificationPermissionState,
 } from '../utils/nativeNotifications';
-import { getCityById } from '../data/kurdistanCities';
-import type { CorePrayerKey } from '../utils/prayerTimes';
-import { PWAInstallSection } from './PWAInstallSection';
 
 interface SettingsViewProps {
   t: Translations;
@@ -40,8 +33,6 @@ interface SettingsViewProps {
   onChangeIsDark: (v: boolean) => void;
   adhanToneId: AdhanToneId;
   onChangeAdhanTone: (id: AdhanToneId) => void;
-  cityId: string;
-  alertsEnabled: Record<CorePrayerKey, boolean>;
 }
 
 export function SettingsView({
@@ -58,28 +49,16 @@ export function SettingsView({
   onChangeIsDark,
   adhanToneId,
   onChangeAdhanTone,
-  cityId,
-  alertsEnabled,
 }: SettingsViewProps) {
   const native = isNativeApp();
   const [playingToneId, setPlayingToneId] = useState<AdhanToneId | null>(null);
   const [testScheduledMsg, setTestScheduledMsg] = useState(false);
-  const [notifStatus, setNotifStatus] = useState<NotificationPermissionState>(
-    () => {
-      if (native) return 'default';
-      if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
-      return Notification.permission;
-    }
-  );
 
   useEffect(() => {
-    if (native) {
-      void checkNotificationPermission().then(setNotifStatus);
-    }
     return () => {
       stopAdhanChime();
     };
-  }, [native]);
+  }, []);
 
   function handleToggleTonePreview(toneId: AdhanToneId) {
     if (playingToneId === toneId) {
@@ -91,21 +70,6 @@ export function SettingsView({
     }
   }
 
-  async function handleRequestNotifications() {
-    const result = await requestNotificationPermission();
-    setNotifStatus(result);
-    if (native && result === 'granted') {
-      await syncNativePrayerNotifications({
-        city: getCityById(cityId),
-        calcOptions: { method, madhab },
-        alertsEnabled,
-        adhanToneId,
-        dialect,
-        daysAhead: 7,
-      });
-    }
-  }
-
   async function handleTestNativeBackgroundSound() {
     const ok = await scheduleNativeTestNotification(
       adhanToneId,
@@ -113,7 +77,6 @@ export function SettingsView({
       t.adhanTones[adhanToneId].name
     );
     if (ok) {
-      setNotifStatus('granted');
       setTestScheduledMsg(true);
       window.setTimeout(() => setTestScheduledMsg(false), 6000);
     }
@@ -386,34 +349,8 @@ export function SettingsView({
             })}
           </div>
 
-          <div className="mt-4 space-y-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                void handleRequestNotifications();
-              }}
-              disabled={notifStatus === 'granted' || notifStatus === 'unsupported'}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-            >
-              <BellRing className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-              <span>
-                {notifStatus === 'granted'
-                  ? native
-                    ? t.nativeNotifsGranted
-                    : t.browserNotifsGranted
-                  : notifStatus === 'denied'
-                    ? native
-                      ? t.nativeNotifsDenied
-                      : t.browserNotifsDenied
-                    : notifStatus === 'unsupported'
-                      ? t.browserNotifsUnsupported
-                      : native
-                        ? t.enableNativeNotifs
-                        : t.enableBrowserNotifs}
-              </span>
-            </button>
-
-            {native && (
+          {native && (
+            <div className="mt-4">
               <button
                 type="button"
                 data-testid="native-test-notif-btn"
@@ -427,11 +364,9 @@ export function SettingsView({
                   {testScheduledMsg ? t.nativeTestNotifScheduled : t.nativeTestNotifBtn}
                 </span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
-
-        <PWAInstallSection t={t} />
       </div>
     </section>
     </div>

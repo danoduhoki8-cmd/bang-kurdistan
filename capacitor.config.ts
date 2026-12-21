@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       smallIcon: 'ic_launcher_foreground',
       iconColor: '#0F766E',
-      sound: 'hijaz_serenity.wav',
+      sound: 'azan_main.mp3',
     },
   },
 };

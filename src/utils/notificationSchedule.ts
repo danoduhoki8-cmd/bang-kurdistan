@@ -39,11 +39,11 @@ const BASE_NOTIFICATION_ID = 1000;
 const DAY_STRIDE = 10;
 
 export function getAdhanChannelId(toneId: AdhanToneId): string {
-  return `adhan_tone_${toneId}_v1`;
+  return `adhan_tone_${toneId}_v2`;
 }
 
 export function getAdhanSoundFile(toneId: AdhanToneId): string {
-  return `${toneId}.wav`;
+  return `${toneId}.mp3`;
 }
 
 /**

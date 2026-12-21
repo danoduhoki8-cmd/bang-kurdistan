@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { KurdistanCity } from '../data/kurdistanCities';
 import { getCityName, type Dialect, type Translations } from '../utils/i18n';
 
-export type ActiveTab = 'today' | 'monthly' | 'qibla' | 'cities' | 'settings';
+export type ActiveTab = 'today' | 'monthly' | 'qibla' | 'quran' | 'adhkar' | 'cities' | 'settings';
 
 interface TopBarProps {
   t: Translations;
