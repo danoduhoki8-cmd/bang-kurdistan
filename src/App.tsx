@@ -29,6 +29,7 @@ import { HeroCountdown } from './components/HeroCountdown';
 import { PrayerTimesGrid } from './components/PrayerTimesGrid';
 import { QiblaCompass } from './components/QiblaCompass';
 import { QuranView } from './components/QuranView';
+import { EasyReadingView } from './components/EasyReadingView';
 import { AdhkarView } from './components/AdhkarView';
 import { CitiesComparison } from './components/CitiesComparison';
 import { MonthlySchedule } from './components/MonthlySchedule';
@@ -116,6 +117,7 @@ function loadPrefs(): PersistedPrefs {
 export default function App() {
   const [prefs, setPrefs] = useState<PersistedPrefs>(loadPrefs);
   const [activeTab, setActiveTab] = useState<ActiveTab>('today');
+  const [easyQuranInitialSurah, setEasyQuranInitialSurah] = useState<number | null>(null);
   const [isCityModalOpen, setIsCityModalOpen] = useState(false);
   const [nowDate, setNowDate] = useState<Date>(() => new Date());
   const firedAlertsRef = useRef<Set<string>>(new Set());
@@ -358,7 +360,22 @@ export default function App() {
             <QiblaCompass t={t} dialect={prefs.dialect} city={city} qibla={qibla} />
           )}
 
-          {activeTab === 'quran' && <QuranView t={t} />}
+          {activeTab === 'quran' && (
+            <QuranView
+              t={t}
+              onOpenEasyReading={(surahNumber) => {
+                setEasyQuranInitialSurah(surahNumber);
+                setActiveTab('easyQuran');
+              }}
+            />
+          )}
+
+          {activeTab === 'easyQuran' && (
+            <EasyReadingView
+              t={t}
+              initialSurahNumber={easyQuranInitialSurah}
+            />
+          )}
 
           {activeTab === 'adhkar' && (
             <AdhkarView
@@ -402,7 +419,14 @@ export default function App() {
         </main>
       </div>
 
-      <BottomNav t={t} activeTab={activeTab} onTabChange={setActiveTab} />
+      <BottomNav
+        t={t}
+        activeTab={activeTab}
+        onTabChange={(tab) => {
+          if (tab === 'easyQuran') setEasyQuranInitialSurah(null);
+          setActiveTab(tab);
+        }}
+      />
 
       <CityModal
         t={t}

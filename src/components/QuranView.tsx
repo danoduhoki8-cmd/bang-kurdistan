@@ -35,6 +35,7 @@ import type { Translations } from '../utils/i18n';
 
 interface QuranViewProps {
   t: Translations;
+  onOpenEasyReading?: (surahNumber: number) => void;
 }
 
 interface QuranBookmark {
@@ -106,7 +107,7 @@ function loadViewMode(): 'mushaf' | 'list' {
   }
 }
 
-export function QuranView({ t }: QuranViewProps) {
+export function QuranView({ t, onOpenEasyReading }: QuranViewProps) {
   const [selectedSurahNum, setSelectedSurahNum] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<QuranFilter>('all');
@@ -393,6 +394,17 @@ export function QuranView({ t }: QuranViewProps) {
               >
                 {viewMode === 'mushaf' ? t.quranViewList : t.quranViewMushaf}
               </button>
+
+              {onOpenEasyReading && (
+                <button
+                  type="button"
+                  data-testid="quran-to-easy-btn"
+                  onClick={() => onOpenEasyReading(activeSurah.number)}
+                  className="inline-flex h-8 items-center rounded-lg bg-[#13293D] px-2.5 text-[11px] font-semibold text-white hover:bg-[#0f2233] dark:bg-emerald-600 dark:hover:bg-emerald-500 cursor-pointer whitespace-nowrap"
+                >
+                  {t.navEasyQuran}
+                </button>
+              )}
             </div>
           </div>
         </div>

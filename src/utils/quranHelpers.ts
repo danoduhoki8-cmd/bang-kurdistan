@@ -82,3 +82,22 @@ export function shouldShowBismillahHeader(surahNumber: number): boolean {
 export function getSurahAudioUrl(surahNumber: number): string {
   return `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surahNumber}.mp3`;
 }
+
+export function getGlobalAyahNumber(surahNumber: number, ayahNumber: number): number {
+  let offset = 0;
+  for (const s of QURAN_SURAHS) {
+    if (s.number >= surahNumber) break;
+    offset += s.ayahCount;
+  }
+  return offset + ayahNumber;
+}
+
+export function getAyahAudioUrls(surahNumber: number, ayahNumber: number): string[] {
+  const globalNum = getGlobalAyahNumber(surahNumber, ayahNumber);
+  const sPad = String(surahNumber).padStart(3, '0');
+  const aPad = String(ayahNumber).padStart(3, '0');
+  return [
+    `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalNum}.mp3`,
+    `https://everyayah.com/data/Alafasy_128kbps/${sPad}${aPad}.mp3`,
+  ];
+}

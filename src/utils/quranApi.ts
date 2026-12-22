@@ -1,4 +1,8 @@
 import { stripBismillahPrefix } from './quranHelpers';
+import {
+  OFFLINE_SURAH_NUMBERS,
+  OFFLINE_UTHMANI_SURAHS,
+} from '../data/kurdishQuranCurated';
 
 export interface QuranAyah {
   numberInSurah: number;
@@ -39,7 +43,7 @@ function writeCachedSurah(content: SurahContent): void {
 }
 
 export function isSurahCached(surahNumber: number): boolean {
-  return readCachedSurah(surahNumber) !== null;
+  return OFFLINE_SURAH_NUMBERS.has(surahNumber) || readCachedSurah(surahNumber) !== null;
 }
 
 /**
@@ -51,6 +55,15 @@ export async function fetchSurahContent(
 ): Promise<SurahContent> {
   const cached = readCachedSurah(surahNumber);
   if (cached) return cached;
+
+  const bundled = OFFLINE_UTHMANI_SURAHS[surahNumber];
+  if (bundled && bundled.length > 0) {
+    return {
+      number: surahNumber,
+      ayahs: bundled,
+      cachedAt: Date.now(),
+    };
+  }
 
   // Primary: AlQuran.cloud Uthmani script (free, CORS-friendly, no API key)
   try {

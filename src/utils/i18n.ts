@@ -1,6 +1,7 @@
 import type { KurdistanCity } from '../data/kurdistanCities';
 import type { AsrMadhab, CalculationMethodId, CorePrayerKey, PrayerKey } from './prayerTimes';
 import type { AdhanToneId } from './adhanAudio';
+import type { TajweedRuleKey } from './kurdishTajweed';
 
 export type Dialect = 'badini' | 'sorani' | 'en';
 
@@ -12,6 +13,7 @@ export interface Translations {
   navMonthly: string;
   navQibla: string;
   navQuran: string;
+  navEasyQuran: string;
   navAdhkar: string;
   navCities: string;
   navSettings: string;
@@ -161,6 +163,19 @@ export interface Translations {
   adhkarResetBtn: string;
   adhkarTapLabel: string;
   adhkarTotalLabel: string;
+  easyQuranTitle: string;
+  easyQuranSubtitle: string;
+  easyQuranGuideBtn: string;
+  easyQuranGuideItems: Array<{ symbol: string; title: string; detail: string }>;
+  easyQuranFilterReady: string;
+  easyQuranPlayAll: string;
+  easyQuranPlayAyah: string;
+  easyQuranSpeedNormal: string;
+  easyQuranSpeedSlow: string;
+  easyQuranShowRules: string;
+  easyQuranOpenFromQuran: string;
+  easyQuranBismillahKu: string;
+  easyQuranRules: Record<TajweedRuleKey, string>;
   adhanTones: Record<AdhanToneId, { name: string; note: string }>;
   prayers: Record<PrayerKey, string>;
   methods: Record<CalculationMethodId, { name: string; note: string }>;
@@ -179,6 +194,7 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navMonthly: 'هەیڤانە',
     navQibla: 'قیبلە',
     navQuran: 'قورئان',
+    navEasyQuran: 'خواندنا ساناهی',
     navAdhkar: 'زکر',
     navCities: 'باژێر',
     navSettings: 'ڕێکخستن',
@@ -335,6 +351,59 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     adhkarResetBtn: 'سفرکرن',
     adhkarTapLabel: 'کلیک بکە',
     adhkarTotalLabel: 'کۆم',
+    easyQuranTitle: 'خواندنا ساناهی',
+    easyQuranSubtitle: 'خواندنا قورئانێ ب کوردی ل دویڤ رێسایێن تەجویدێ و زانایێن قورئانێ (حەفس ژ عاصم)',
+    easyQuranGuideBtn: 'رێسایێن خواندنا دروست',
+    easyQuranGuideItems: [
+      {
+        symbol: 'ڵڵ / لل',
+        title: 'تەفخیم و تەرقیق د ناڤێ اللَّه دا',
+        detail: 'پشتی فەتحە و زەممە ب قەلەوی «ڵڵ» دهێتە خواندن (قوول هووەڵ-ڵاھو) و پشتی کەسرە ب باریکی «لل» (بیسمیل-لاھی).',
+      },
+      {
+        symbol: 'ڕ / ر',
+        title: 'پیتا ڕا یا قەلەو و باریک',
+        detail: '«ڕ» ب قەلەوی دهێتە خواندن دەمێ فەتحە یان زەممە لسەر بیت (ڕەحمان)، و «ر» ب باریکی ل دەمێ کەسرە بیت (غەیری، فەجر).',
+      },
+      {
+        symbol: 'ـ',
+        title: 'وەسل و لێکدانا پەیڤان',
+        detail: 'ل شوینا نیشانا «ـ» پەیڤ بێ راوەستیان پێکڤە دچن (هەمزەیا وەسلێ دکەڤیت، وەک: ئیھدینەص-صیڕاطەل-موستەقییم).',
+      },
+      {
+        symbol: 'یی / وو / اا',
+        title: 'درێژکرنا مەددێ',
+        detail: 'دوو پیت و سێ پیتێن دەنگی (یی، وو، اا) نیشانا درێژکرنا حەرەکەتێن قورئانێ نە ل دویڤ مەددێ سروشتی یان پێدڤی.',
+      },
+      {
+        symbol: 'وەقف',
+        title: 'راوەستیانا دووماهییا ئایەتێ',
+        detail: 'ل دووماهییا هەر ئایەتەکێ حەرەکەتا دووماهیێ ب سوکوون دڕاوەستیت و «ة» دبتە «ھ» و تەنوینا فەتح «اً» دبتە «ا».',
+      },
+    ],
+    easyQuranFilterReady: 'بێ ئینتەرنێت',
+    easyQuranPlayAll: 'هەمیێ بخوینە',
+    easyQuranPlayAyah: 'گوهداریکرنا ئایەتێ',
+    easyQuranSpeedNormal: '١x ئاسایی',
+    easyQuranSpeedSlow: '٠.٨x هێدی',
+    easyQuranShowRules: 'رێسایێن تەجویدێ',
+    easyQuranOpenFromQuran: 'خواندنا ساناهی ب کوردی',
+    easyQuranBismillahKu: 'بیسمیل-لاھیڕ-ڕەحمانیڕ-ڕەحییم',
+    easyQuranRules: {
+      muqattaat: 'پیتێن سەرەتایی',
+      wasl: 'هەمزەیا وەسلێ',
+      shamsiyyah: 'لاما شەمسی',
+      tafkheem_jalalah: 'تەفخیما اللَّه (ڵڵ)',
+      tarqeeq_jalalah: 'تەرقیقا اللَّه (لل)',
+      tafkheem_ra: 'تەفخیما ڕا (ڕ)',
+      idgham_ghunnah: 'ئیدغام ب غوننە',
+      idgham_no_ghunnah: 'ئیدغام بێ غوننە',
+      iqlab: 'ئیقلاب (م)',
+      madd: 'مەدد (درێژکرن)',
+      silah: 'مەددێ سیلە',
+      imalah: 'ئیمالە (مەجرێھا)',
+      waqf: 'راوەستیان (وەقف)',
+    },
     adhanTones: {
       azan_main: {
         name: 'دەنگێ بانگی (اللَّهُ أَكْبَرُ)',
@@ -424,6 +493,7 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navMonthly: 'مانگانە',
     navQibla: 'قیبلە',
     navQuran: 'قورئان',
+    navEasyQuran: 'خوێندنەوەی ئاسان',
     navAdhkar: 'زیکر',
     navCities: 'شارەکان',
     navSettings: 'ڕێکخستن',
@@ -580,6 +650,59 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     adhkarResetBtn: 'سفرکردنەوە',
     adhkarTapLabel: 'کلیک بکە',
     adhkarTotalLabel: 'کۆی گشتی',
+    easyQuranTitle: 'خوێندنەوەی ئاسان',
+    easyQuranSubtitle: 'خوێندنەوەی قورئان بە کوردی بەپێی یاساکانی تەجوید و زانایانی قورئان (حەفس لە عاصم)',
+    easyQuranGuideBtn: 'یاساکانی خوێندنەوەی دروست',
+    easyQuranGuideItems: [
+      {
+        symbol: 'ڵڵ / لل',
+        title: 'قەڵەو و باریک لە ناوی اللَّه دا',
+        detail: 'دوای فەتحە و زەممە بە قەڵەوی «ڵڵ» دەخوێنرێتەوە، و دوای کەسرە بە باریکی «لل» (بیسمیل-لاھی).',
+      },
+      {
+        symbol: 'ڕ / ر',
+        title: 'پیتی ڕا قەڵەو و باریک',
+        detail: '«ڕ» بە قەڵەوی دەخوێنرێتەوە لە کاتی فەتحە یان زەممە، و «ر» بە باریکی لە کاتی کەسرە.',
+      },
+      {
+        symbol: 'ـ',
+        title: 'وەسل و بەستنەوەی وشەکان',
+        detail: 'هێڵی «ـ» نیشانەی بەردەوامبوونی خوێندنەوەیە بێ وەستان کاتێک هەمزەی وەسل دەکەوێت.',
+      },
+      {
+        symbol: 'یی / وو / اا',
+        title: 'درێژکردنەوەی مەد',
+        detail: 'دوو پیت یان سێ پیتی بزوێن نیشانەی درێژکردنەوەی دەنگن بەپێی یاسای مەد.',
+      },
+      {
+        symbol: 'وەقف',
+        title: 'وەستان لە کۆتایی ئایەت',
+        detail: 'لە کۆتایی هەر ئایەتێکدا بە سوکوون دەوەسترێت و «ة» دەبێتە «ھ».',
+      },
+    ],
+    easyQuranFilterReady: 'بێ ئینتەرنێت',
+    easyQuranPlayAll: 'هەمووی بخوێنە',
+    easyQuranPlayAyah: 'گوێگرتن لە ئایەت',
+    easyQuranSpeedNormal: '١x ئاسایی',
+    easyQuranSpeedSlow: '٠.٨x هێواش',
+    easyQuranShowRules: 'یاساکانی تەجوید',
+    easyQuranOpenFromQuran: 'خوێندنەوەی ئاسان بە کوردی',
+    easyQuranBismillahKu: 'بیسمیل-لاھیڕ-ڕەحمانیڕ-ڕەحییم',
+    easyQuranRules: {
+      muqattaat: 'پیتە سەرەتاییەکان',
+      wasl: 'هەمزەی وەسل',
+      shamsiyyah: 'لامی شەمسی',
+      tafkheem_jalalah: 'تەفخیمی اللَّه (ڵڵ)',
+      tarqeeq_jalalah: 'تەرقیقی اللَّه (لل)',
+      tafkheem_ra: 'تەفخیمی ڕا (ڕ)',
+      idgham_ghunnah: 'ئیدغام بە غوننە',
+      idgham_no_ghunnah: 'ئیدغام بێ غوننە',
+      iqlab: 'ئیقلاب (م)',
+      madd: 'مەد (درێژکردن)',
+      silah: 'مەدی سیلە',
+      imalah: 'ئیمالە (مەجرێھا)',
+      waqf: 'وەستان (وەقف)',
+    },
     adhanTones: {
       azan_main: {
         name: 'دەنگی بانگ (اللَّهُ أَكْبَرُ)',
@@ -669,6 +792,7 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     navMonthly: 'Monthly',
     navQibla: 'Qibla',
     navQuran: 'Quran',
+    navEasyQuran: 'Easy Read',
     navAdhkar: 'Dhikr',
     navCities: 'Cities',
     navSettings: 'Settings',
@@ -825,6 +949,59 @@ export const TRANSLATIONS: Record<Dialect, Translations> = {
     adhkarResetBtn: 'Reset',
     adhkarTapLabel: 'Tap',
     adhkarTotalLabel: 'Total',
+    easyQuranTitle: 'Easy Quran Reading',
+    easyQuranSubtitle: 'Tajweed-guided phonetic Quran reading in Kurdish script (Hafs \'an \'Asim) with ayah audio',
+    easyQuranGuideBtn: 'Tajweed Reading Key',
+    easyQuranGuideItems: [
+      {
+        symbol: 'ڵڵ / لل',
+        title: 'Heavy vs. Light Allah',
+        detail: 'Pronounced heavy (ڵڵ) after Fatha or Damma, and light (لل) after Kasra.',
+      },
+      {
+        symbol: 'ڕ / ر',
+        title: 'Heavy vs. Light Ra',
+        detail: 'Heavy «ڕ» with Fatha/Damma; light «ر» with Kasra.',
+      },
+      {
+        symbol: 'ـ',
+        title: 'Connected Wasl',
+        detail: 'Hyphen links words smoothly without pausing when Hamzat al-Wasl drops.',
+      },
+      {
+        symbol: 'یی / وو / اا',
+        title: 'Madd Elongation',
+        detail: 'Doubled/tripled vowels mark natural and obligatory Quranic stretching.',
+      },
+      {
+        symbol: 'Waqf',
+        title: 'Ayah End Stop',
+        detail: 'Stops on sukoon at the end of each ayah following Hafs rules.',
+      },
+    ],
+    easyQuranFilterReady: 'Offline Ready',
+    easyQuranPlayAll: 'Play Surah',
+    easyQuranPlayAyah: 'Play Ayah',
+    easyQuranSpeedNormal: '1x Normal',
+    easyQuranSpeedSlow: '0.8x Slow',
+    easyQuranShowRules: 'Tajweed Rules',
+    easyQuranOpenFromQuran: 'Open in Easy Reading',
+    easyQuranBismillahKu: 'بیسمیل-لاھیڕ-ڕەحمانیڕ-ڕەحییم',
+    easyQuranRules: {
+      muqattaat: 'Muqatta\'at',
+      wasl: 'Hamzat al-Wasl',
+      shamsiyyah: 'Sun Assimilation',
+      tafkheem_jalalah: 'Heavy Lam (الله)',
+      tarqeeq_jalalah: 'Light Lam (الله)',
+      tafkheem_ra: 'Heavy Ra (ڕ)',
+      idgham_ghunnah: 'Idgham w/ Ghunnah',
+      idgham_no_ghunnah: 'Idgham w/o Ghunnah',
+      iqlab: 'Iqlab (م)',
+      madd: 'Madd Elongation',
+      silah: 'Madd Silah',
+      imalah: 'Imalah (11:41)',
+      waqf: 'Waqf Stop',
+    },
     adhanTones: {
       azan_main: {
         name: 'Adhan (Allahu Akbar)',
